@@ -12,6 +12,8 @@ import android.webkit.WebViewClient
 import androidx.activity.OnBackPressedCallback
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
+import java.util.concurrent.CountDownLatch
+import java.util.concurrent.TimeUnit
 
 class MainActivity : AppCompatActivity() {
 
@@ -122,7 +124,7 @@ class MainActivity : AppCompatActivity() {
     private fun isExamActive(): Boolean {
         if (sedangUjian) return true
 
-        val latch = java.util.concurrent.CountDownLatch(1)
+        val latch = CountDownLatch(1)
         var examViewVisible = false
 
         webView.post {
@@ -135,7 +137,7 @@ class MainActivity : AppCompatActivity() {
         }
 
         return try {
-            latch.await(250, java.util.concurrent.TimeUnit.MILLISECONDS)
+            latch.await(250, TimeUnit.MILLISECONDS)
             examViewVisible
         } catch (_: InterruptedException) {
             false
